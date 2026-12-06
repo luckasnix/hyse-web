@@ -1,0 +1,61 @@
+{
+  "name": "hyse-comics-web",
+  "version": "0.1.0",
+  "private": true,
+  "license": "SEE LICENSE IN ../../LICENSE.md",
+  "type": "module",
+  "imports": {
+    "#/*": "./src/*"
+  },
+  "scripts": {
+    "dev": "vite dev",
+    "preview": "vite preview",
+    "build": "vite build",
+    "deploy": "pn run type:check && pn run build && wrangler deploy",
+    "deploy:check": "pn run build && wrangler deploy --dry-run",
+    "cf-typegen": "wrangler types",
+    "type:check": "tsc --noEmit",
+    "check-ci": "biome ci",
+    "test": "vitest",
+    "test:watch": "vitest watch",
+    "test:coverage": "vitest run --coverage"
+  },
+  "dependencies": {
+    "@emotion/cache": "11.14.0",
+    "@emotion/react": "11.14.0",
+    "@emotion/styled": "11.14.1",
+    "@fontsource-variable/noto-sans": "5.3.0",
+    "@mui/material": "9.6.0",
+    "@tabler/icons-react": "3.53.0",
+    "@tanstack/react-form": "1.33.5",
+    "@tanstack/react-hotkeys": "0.27.4",
+    "@tanstack/react-query": "5.108.4",
+    "@tanstack/react-router": "1.170.46",
+    "@tanstack/react-start": "1.169.7",
+    "embla-carousel": "8.6.0",
+    "embla-carousel-autoplay": "8.6.0",
+    "embla-carousel-react": "8.6.0",
+    "i18next": "26.7.2",
+    "i18next-browser-languagedetector": "8.3.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-i18next": "17.1.13",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/vite-plugin": "1.70.2",
+    "@types/node": "26.6.5",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.0",
+    "@vitest/browser-playwright": "5.1.2",
+    "@vitest/coverage-v8": "5.1.2",
+    "oxc-transform-react": "0.156.0",
+    "playwright": "1.65.1",
+    "typescript": "7.0.2",
+    "vite": "8.4.0",
+    "vitest": "5.1.2",
+    "vitest-browser-react": "2.3.0",
+    "wrangler": "4.168.0"
+  }
+}

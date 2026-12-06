@@ -1,23 +1,18 @@
 {
   "$schema": "https://biomejs.dev/schemas/2.6.9/schema.json",
   "vcs": {
-    "enabled": false,
+    "enabled": true,
     "clientKind": "git",
-    "useIgnoreFile": false
+    "useIgnoreFile": true
   },
   "files": {
     "includes": [
       ".vscode/**",
-      "public/**",
-      "src/**",
-      "!src/routeTree.gen.ts",
+      "apps/**",
+      "packages/**",
+      "!**/routeTree.gen.ts",
       "biome.json",
-      "commitlint.config.ts",
-      "tsconfig.json",
-      "vite.config.ts",
-      "vitest.config.ts",
-      "vitest.setup.ts",
-      "wrangler.jsonc"
+      "package.json"
     ],
     "ignoreUnknown": false
   },

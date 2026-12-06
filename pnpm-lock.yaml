@@ -184,6 +184,21 @@ settings:
 importers:
 
   .:
+    devDependencies:
+      '@biomejs/biome':
+        specifier: 2.6.9
+        version: 2.6.9
+      '@commitlint/cli':
+        specifier: 21.2.4
+        version: 21.2.4(conventional-commits-parser@7.1.4)(typescript@7.0.2)
+      '@commitlint/config-conventional':
+        specifier: 21.2.4
+        version: 21.2.4
+      husky:
+        specifier: 9.1.7
+        version: 9.1.7
+
+  apps/comics:
     dependencies:
       '@emotion/cache':
         specifier: 11.14.0
@@ -246,21 +261,9 @@ importers:
         specifier: 4.6.7
         version: 4.6.7
     devDependencies:
-      '@biomejs/biome':
-        specifier: 2.6.9
-        version: 2.6.9
       '@cloudflare/vite-plugin':
         specifier: 1.70.2
         version: 1.70.2(@types/node@26.6.5)(vite@8.4.0(@types/node@26.6.5)(esbuild@0.28.2)(jiti@2.7.0))(workerd@1.20261123.1)(wrangler@4.168.0(@types/node@26.6.5)(vitest@5.1.2))
-      '@commitlint/cli':
-        specifier: 21.2.4
-        version: 21.2.4(conventional-commits-parser@7.1.4)(typescript@7.0.2)
-      '@commitlint/config-conventional':
-        specifier: 21.2.4
-        version: 21.2.4
-      '@commitlint/types':
-        specifier: 21.2.3
-        version: 21.2.3
       '@types/node':
         specifier: 26.6.5
         version: 26.6.5
@@ -279,9 +282,6 @@ importers:
       '@vitest/coverage-v8':
         specifier: 5.1.2
         version: 5.1.2(@vitest/browser@5.1.2)(vitest@5.1.2)
-      husky:
-        specifier: 9.1.7
-        version: 9.1.7
       oxc-transform-react:
         specifier: 0.156.0
         version: 0.156.0

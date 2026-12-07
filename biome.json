@@ -10,6 +10,7 @@
       ".vscode/**",
       "apps/**",
       "packages/**",
+      "**/*.{md,markdown}",
       "!**/routeTree.gen.ts",
       "biome.json",
       "package.json"
@@ -19,6 +20,12 @@
   "formatter": {
     "enabled": true,
     "indentStyle": "space"
+  },
+  "markdown": {
+    "formatter": {
+      "enabled": true,
+      "proseWrap": "never"
+    }
   },
   "linter": {
     "enabled": true,

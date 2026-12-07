@@ -4,8 +4,8 @@ This monorepo contains Hyse's web applications. Each app lives under [`apps/`](a
 
 ## Applications
 
-| Application | Description |
-| --- | --- |
+| Application                          | Description                |
+| ------------------------------------ | -------------------------- |
 | [Hyse Comics](apps/comics/README.md) | Experimental comic reader. |
 
 ## Getting started

@@ -1,11 +1,8 @@
 import type { CSSProperties, ReactNode } from "react";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
 
-import { fallbackLanguage } from "#/constants/users.ts";
-
-import { i18n } from "../../vitest.setup.ts";
 import { SignInForm } from "./sign-in-form.tsx";
 
 vi.mock("@tanstack/react-router", () => ({
@@ -28,10 +25,6 @@ vi.mock("@tanstack/react-router", () => ({
     </a>
   ),
 }));
-
-beforeEach(async () => {
-  await i18n.changeLanguage(fallbackLanguage);
-});
 
 afterEach(cleanup);
 

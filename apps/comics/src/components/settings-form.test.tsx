@@ -1,11 +1,10 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { getI18n } from "react-i18next";
+import { afterEach, describe, expect, it } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
 
-import { fallbackLanguage } from "#/constants/users.ts";
 import { UiProvider } from "#/contexts/ui.tsx";
 
-import { i18n } from "../../vitest.setup.ts";
 import { SettingsForm } from "./settings-form.tsx";
 
 const renderComponent = () =>
@@ -14,10 +13,6 @@ const renderComponent = () =>
       <SettingsForm />
     </UiProvider>,
   );
-
-beforeEach(async () => {
-  await i18n.changeLanguage(fallbackLanguage);
-});
 
 afterEach(cleanup);
 
@@ -71,7 +66,7 @@ describe("<SettingsForm />", () => {
   });
 
   it("renders and submits with Portuguese translations", async () => {
-    await i18n.changeLanguage("pt-BR");
+    await getI18n().changeLanguage("pt-BR");
     const user = userEvent.setup();
     await renderComponent();
 

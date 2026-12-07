@@ -1,4 +1,5 @@
 import Box from "@mui/material/Box";
+import { getI18n } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
@@ -11,8 +12,6 @@ import type {
   Advertisement,
   AdvertisementCtaPosition,
 } from "#/types/advertisements.ts";
-
-import { i18n } from "../../vitest.setup.ts";
 
 const createImage = (width: number, height: number) =>
   `data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}"><rect width="100%" height="100%" fill="#33658a"/></svg>`)}`;
@@ -84,13 +83,11 @@ const dragImage = async (direction: "previous" | "next") => {
 
 beforeEach(async () => {
   await page.viewport(1280, 800);
-  await i18n.changeLanguage("en-US");
 });
 
 afterEach(async () => {
   await cleanup();
   vi.useRealTimers();
-  await i18n.changeLanguage("en-US");
 });
 
 describe("<AdvertisementShelf />", () => {
@@ -223,7 +220,7 @@ describe("<AdvertisementShelf />", () => {
   it.each(["en-US", "pt-BR"])(
     "renders the API CTA label in %s",
     async (locale) => {
-      await i18n.changeLanguage(locale);
+      await getI18n().changeLanguage(locale);
       const label = "Conheça o projeto";
       await renderComponent([
         { ...advertisements[0], cta: { ...advertisements[0].cta, label } },

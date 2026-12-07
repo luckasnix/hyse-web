@@ -1,11 +1,10 @@
+import { getI18n } from "react-i18next";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { page, userEvent } from "vitest/browser";
 import { cleanup, render } from "vitest-browser-react/pure";
 
-import { fallbackLanguage } from "#/constants/users.ts";
 import { useLanguage } from "#/contexts/language.tsx";
 
-import { i18n } from "../../vitest.setup.ts";
 import { NotFoundPage } from "./not-found-page.tsx";
 
 const navigateSpy = vi.fn();
@@ -20,9 +19,8 @@ vi.mock("#/contexts/language.tsx", () => ({
 
 const useLanguageMock = vi.mocked(useLanguage);
 
-beforeEach(async () => {
+beforeEach(() => {
   navigateSpy.mockClear();
-  await i18n.changeLanguage(fallbackLanguage);
 });
 
 afterEach(cleanup);
@@ -48,7 +46,7 @@ describe("<NotFoundPage />", () => {
         isReady: true,
         hasError: false,
       });
-      await i18n.changeLanguage(language);
+      await getI18n().changeLanguage(language);
     });
 
     it("renders the localized heading, description and home action", async () => {

@@ -1,7 +1,9 @@
-import { describe, expect, it } from "vitest";
-import { renderHook } from "vitest-browser-react/pure";
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, renderHook } from "vitest-browser-react/pure";
 
-import { useBoolean } from "./use-boolean.ts";
+import { useBoolean } from "../index.ts";
+
+afterEach(cleanup);
 
 describe("useBoolean()", () => {
   it("is false by default", async () => {

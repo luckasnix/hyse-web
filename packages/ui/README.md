@@ -1,28 +1,18 @@
 # Hyse UI
 
-Hyse UI is the workspace library for shared React components and hooks. Hyse web apps import it locally as `@hyse/ui-web`. Its first export, `helloWorld()`, lets you verify the workspace link.
+Hyse UI is the workspace library for shared React components and hooks. Hyse web apps import it locally as `@hyse/ui-web`.
 
 ## 🚀 Getting started
 
 Follow the [workspace setup instructions](../../README.md#-getting-started) to install dependencies and build the library. [Hyse Comics](../../apps/comics/README.md) already declares `"@hyse/ui-web": "workspace:*"` in its dependencies. To link another workspace app, add the same dependency to its `package.json` and run `pn install` from the repository root.
 
-## 🧩 Usage
+## 📖 Documentation
 
-```ts
-import { helloWorld } from "@hyse/ui-web";
-
-helloWorld(); // "Hello World!"
-```
-
-To try the import from Comics, run this command from the repository root.
-
-```bash
-pn -C apps/comics exec node --input-type=module -e "import { helloWorld } from '@hyse/ui-web'; console.log(helloWorld())"
-```
+Browse the [API reference](docs/api.md) for available exports and usage examples.
 
 ## 🛠️ Development
 
-The public API lives in `src/index.ts`. When adding a component or hook, export it and its public types from that entry point. React is a peer dependency supplied by the consuming app.
+The public API lives in `src/index.ts`. When adding a hook or component, export it and its public types from that entry point. Add its reference page under `docs/hooks/` or `docs/components/` and link it from the API reference. React is a peer dependency supplied by the consuming app.
 
 From the repository root, `pn dev:comics` starts the Comics dev server and watches the library for changes. To work on the library by itself, use the following commands.
 
@@ -33,6 +23,17 @@ From the repository root, `pn dev:comics` starts the Comics dev server and watch
 | `pn --filter @hyse/ui-web run type:check` | Check the package's TypeScript source and build configuration. |
 
 The `prepare` script runs the initial build during workspace installation. The generated `dist/` directory is ignored by Git.
+
+## 🧪 Testing
+
+The hook tests run in Chromium with Vitest and Playwright. From the repository root, install Chromium once and run the suite.
+
+```bash
+pn --filter @hyse/ui-web exec playwright install chromium
+pn --filter @hyse/ui-web run test
+```
+
+Use `pn --filter @hyse/ui-web run test:coverage` to generate the coverage report.
 
 ## 📄 License
 

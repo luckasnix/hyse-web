@@ -1,9 +1,10 @@
 {
-  "include": ["src", "tsdown.config.ts"],
+  "include": ["src", "tsdown.config.ts", "vitest.config.ts"],
   "compilerOptions": {
     "target": "ES2022",
     "module": "ESNext",
     "moduleResolution": "bundler",
+    "allowImportingTsExtensions": true,
     "lib": ["ES2022", "DOM", "DOM.Iterable"],
     "jsx": "react-jsx",
     "strict": true,

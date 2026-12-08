@@ -55,7 +55,7 @@ export const useFullscreen = <TargetElement extends Element>(
     try {
       void element.requestFullscreen().catch(() => undefined);
     } catch {
-      // Fullscreen is optional and must not interrupt the reader.
+      // Browsers can reject fullscreen requests synchronously.
     }
   }, [isEnabled, targetRef]);
 

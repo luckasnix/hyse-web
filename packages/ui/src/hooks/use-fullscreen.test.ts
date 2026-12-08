@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renderHook } from "vitest-browser-react/pure";
+import { cleanup, renderHook } from "vitest-browser-react/pure";
 
-import { useFullscreen } from "./use-fullscreen.ts";
+import { useFullscreen } from "../index.ts";
 
 const originalFullscreenElementDescriptor = Object.getOwnPropertyDescriptor(
   document,
@@ -100,7 +100,9 @@ const setFullscreenApi = (
   };
 };
 
-afterEach(() => {
+afterEach(async () => {
+  await cleanup();
+
   restoreDocumentProperty(
     "fullscreenElement",
     originalFullscreenElementDescriptor,

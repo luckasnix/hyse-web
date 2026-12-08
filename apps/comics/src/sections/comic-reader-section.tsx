@@ -1,4 +1,4 @@
-import { useBoolean } from "@hyse/ui-web";
+import { useBoolean, useFullscreen } from "@hyse/ui-web";
 import Stack from "@mui/material/Stack";
 import type { SxProps, Theme } from "@mui/material/styles";
 import useEmblaCarousel from "embla-carousel-react";
@@ -11,7 +11,6 @@ import { carouselDirectionFrom } from "#/constants/comics.ts";
 import { carouselAxisFrom, fallbackReadingAxis } from "#/constants/users.ts";
 import { useComic } from "#/contexts/comic.tsx";
 import { useUser } from "#/contexts/user.tsx";
-import { useFullscreen } from "#/hooks/use-fullscreen.ts";
 import { useScreenOrientation } from "#/hooks/use-screen-orientation.ts";
 
 const containerStyle: SxProps<Theme> = {

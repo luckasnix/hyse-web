@@ -1,14 +1,15 @@
 # Hyse Web
 
-This monorepo contains Hyse's web applications. Each app lives under [`apps/`](apps/) and has its own README, deployment configuration, and software license. A pnpm workspace manages dependencies and shared development tools.
+This monorepo contains Hyse's web applications and shared packages. Each app lives under [`apps/`](apps/) and has its own README, deployment configuration, and software license. A pnpm workspace manages dependencies and shared development tools.
 
-## Applications
+## 🗂️ Projects
 
-| Application                          | Description                |
-| ------------------------------------ | -------------------------- |
+| Project | Description |
+| --- | --- |
 | [Hyse Comics](apps/comics/README.md) | Experimental comic reader. |
+| [Hyse UI](packages/ui/README.md) | Private React UI library for workspace apps (`@hyse/ui-web`). |
 
-## Getting started
+## 🚀 Getting started
 
 Install the Node.js version in [`.nvmrc`](.nvmrc) and the pnpm version specified by `packageManager` in [`package.json`](package.json). The workspace uses `pn` as shorthand for pnpm.
 
@@ -18,13 +19,13 @@ cd hyse-web
 pn install --frozen-lockfile
 ```
 
-## Workspace commands
+## ⌨️ Commands
 
 Run these commands from the repository root. Build, type-check, and test commands run in each workspace package that defines the corresponding script. To run a single app, follow its README.
 
 | Command | Purpose |
 | --- | --- |
-| `pn dev` or `pn dev:all` | Start all app development servers in parallel. |
+| `pn dev` or `pn dev:all` | Start all app development servers and watch their shared packages. |
 | `pn build` | Build the workspace packages. |
 | `pn type:check` | Check TypeScript types. |
 | `pn test` | Run the test suites. |
@@ -33,6 +34,6 @@ Run these commands from the repository root. Build, type-check, and test command
 
 For deployment instructions, see the [workspace deployment guide](docs/deployment.md).
 
-## Licenses
+## 📄 License
 
-Each application has a `LICENSE.md` in its own directory. The [root license](LICENSE.md) covers shared workspace files.
+Each application and shared package has a `LICENSE.md` in its own directory. The [root license](LICENSE.md) covers shared workspace files.

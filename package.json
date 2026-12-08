@@ -4,8 +4,8 @@
   "packageManager": "pnpm@12.23.0",
   "scripts": {
     "dev": "pn run dev:all",
-    "dev:comics": "pn -C apps/comics run dev",
-    "dev:all": "pn --filter \"./apps/*\" run --parallel dev",
+    "dev:comics": "pn --filter hyse-comics-web... --parallel run dev",
+    "dev:all": "pn --filter \"{./apps/*}...\" --parallel run dev",
     "build": "pn -r run build",
     "type:check": "pn -r run type:check",
     "format:check": "biome format",

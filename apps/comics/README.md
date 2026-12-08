@@ -15,14 +15,13 @@ Hyse Comics is an experimental comic reader. It runs in the local Cloudflare Wor
 
 ## 🚀 Getting started
 
-Follow the [workspace setup instructions](../../README.md#getting-started) to install dependencies. From the repository root, enter the app directory and start the development server.
+Follow the [workspace setup instructions](../../README.md#-getting-started) to install dependencies. From the repository root, start the app and watch [Hyse UI](../../packages/ui/README.md) for changes.
 
 ```bash
-cd apps/comics
-pn dev
+pn dev:comics
 ```
 
-Open [http://localhost:3001](http://localhost:3001). You can also start Comics from the repository root with `pn dev:comics`. Run the testing and preview commands below from `apps/comics`.
+Open [http://localhost:3001](http://localhost:3001). To run only the Comics dev server, use `pn dev` from `apps/comics`. Run the testing and preview commands below from that directory.
 
 ## 🧪 Testing
 

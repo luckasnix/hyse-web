@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { renderHook } from "vitest-browser-react/pure";
+import { cleanup, renderHook } from "vitest-browser-react/pure";
 
-import type { ComicOrientation } from "#/types/comics.ts";
-
-import { useScreenOrientation } from "./use-screen-orientation.ts";
+import {
+  type ScreenOrientationMode,
+  useScreenOrientation,
+} from "./use-screen-orientation.ts";
 
 const originalOrientationDescriptor = Object.getOwnPropertyDescriptor(
   window.screen,
@@ -26,7 +27,7 @@ const setScreenOrientation = ({
 };
 
 const renderScreenOrientation = (
-  orientation: ComicOrientation,
+  orientation: ScreenOrientationMode,
   isFullscreen: boolean,
 ) =>
   renderHook(
@@ -43,7 +44,9 @@ const renderScreenOrientation = (
     },
   );
 
-afterEach(() => {
+afterEach(async () => {
+  await cleanup();
+
   if (originalOrientationDescriptor) {
     Object.defineProperty(
       window.screen,

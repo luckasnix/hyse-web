@@ -3,3 +3,7 @@ export {
   type FullscreenActions,
   useFullscreen,
 } from "./hooks/use-fullscreen.ts";
+export {
+  type ScreenOrientationMode,
+  useScreenOrientation,
+} from "./hooks/use-screen-orientation.ts";

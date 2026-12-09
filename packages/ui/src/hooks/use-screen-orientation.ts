@@ -1,9 +1,9 @@
 import { useEffect } from "react";
 
-import type { ComicOrientation } from "#/types/comics.ts";
+export type ScreenOrientationMode = "landscape" | "portrait";
 
 export const useScreenOrientation = (
-  orientation: ComicOrientation,
+  orientation: ScreenOrientationMode,
   isFullscreen: boolean,
 ) => {
   useEffect(() => {

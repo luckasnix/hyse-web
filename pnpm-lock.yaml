@@ -307,6 +307,8 @@ importers:
         specifier: 4.168.0
         version: 4.168.0(@types/node@26.6.11)(vitest@5.1.2)
 
+  apps/novels: {}
+
   packages/ui:
     devDependencies:
       '@types/react':

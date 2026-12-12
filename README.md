@@ -7,6 +7,7 @@ This monorepo contains Hyse's web applications and shared packages. Each app liv
 | Project | Description |
 | --- | --- |
 | [Hyse Comics](apps/comics/README.md) | Experimental comic reader. |
+| [Hyse Novels](apps/novels/README.md) | Novel reader. Only public assets are available so far. |
 | [Hyse UI](packages/ui/README.md) | Private React UI library for workspace apps (`@hyse/ui-web`). |
 
 ## 🚀 Getting started
